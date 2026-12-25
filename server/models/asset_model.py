@@ -2,9 +2,13 @@ from sqlmodel import SQLModel, Field, Relationship
 from enum import Enum
 
 
-class AssetStatus(Enum):
-    uploading = "uploading"
+class AssetStatus(str, Enum):
+    pending_upload = "pending_upload"
+    queued = "queued"
+    parsing = "parsing"
+    embedding = "embedding"
     processed = "processed"
+    failed = "failed"
 
 
 class Asset(SQLModel, table=True):
